@@ -1,6 +1,6 @@
 return {
   "drop-stones/im-switch.nvim",
-  event = { "InsertEnter", "CmdlineEnter" },
+  event = "VeryLazy", -- ここを変更（または lazy = false）
   opts = {
     macos = {
       default_im = "com.apple.keylayout.ABC",
@@ -34,7 +34,7 @@ return {
       callback = function() has_focus = false end,
     })
 
-    local timer = vim.loop.new_timer()
+    local timer = vim.uv.new_timer() -- Neovim 0.10以降は vim.uv が推奨です
     if timer then
       timer:start(0, 200, vim.schedule_wrap(function()
         if has_focus and vim.api.nvim_get_mode().mode == "n" then

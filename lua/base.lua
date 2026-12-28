@@ -1,19 +1,6 @@
---- 実行環境がmacosか否か判定
--- @return boolean true: macos, false: macos以外
-local function macp()
-  return vim.fn.has('mac') == 1
-end
-
---- 実行環境がWindowsか否か判定
--- @return boolean true: Windows, false: Windows以外
-local function windowsp()
-  return vim.fn.has('win32') == 1
-end
-
 -- Leaderキー
 vim.g.mapleader = ' '
 vim.g.maplocalleader = "\\"
-vim.g.vlime_leader = ','
 
 -- 文字コード、改行コード
 vim.o.encoding = 'utf-8'

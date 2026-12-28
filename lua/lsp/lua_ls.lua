@@ -1,7 +1,7 @@
 return {
   cmd = { 'lua-language-server' },
   filetypes = { 'lua' },
-  root_markers = { '.git', 'init.lua' },
+  root_markers = { '.luarc.json', '.git', 'init.lua' },
   settings = {
     Lua = {
       runtime = {

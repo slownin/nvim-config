@@ -1,5 +1,6 @@
 return {
   "neovim/nvim-lspconfig",
+  event = { "BufReadPre", "BufNewFile" },
   dependencies = {
     "mason-org/mason.nvim",
     "mason-org/mason-lspconfig.nvim",
@@ -14,14 +15,12 @@ return {
 
     require("mason").setup()
 
-    -- mason-lspconfigの設定（自動インストールと一括有効化）
     require("mason-lspconfig").setup({
-      -- 自動インストールしたいLSP
       ensure_installed = {
-        "lua_ls",  -- Lua
+        "lua_ls",
+        "pyright",
+        "ts_ls",
       },
-
-      -- Mason で管理されているLSPを自動で有効化（デフォルトでtrue）
       automatic_enable = true,
     })
 
