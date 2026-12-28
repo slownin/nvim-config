@@ -5,9 +5,19 @@ return {
     "mason-org/mason.nvim",
     "mfussenegger/nvim-dap",
   },
-  opts = {
-    bundle_path = vim.fn.stdpath("data") .. "/mason/packages/powershell-editor-services",
-  },
+  opts = function()
+    local opts = {
+      bundle_path = vim.fn.stdpath("data") .. "/mason/packages/powershell-editor-services",
+    }
+
+    if vim.fn.has("win32") == 1 then
+      opts = vim.tbl_deep_extend("force", opts, {
+        shell = "powershell.exe",
+      })
+    end
+
+    return opts
+  end,
   config = function(_, opts)
     local registry = require("mason-registry")
     if not registry.is_installed("powershell-editor-services") then
